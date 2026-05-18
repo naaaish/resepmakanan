@@ -2,7 +2,12 @@
 
 @section('content')
     <section class="hero">
-        <h1>Masak Jadi Lebih <span class="highlight">Ceria & Mudah</span></h1>
+        <h1 class="pixel-title">
+            <span class="title-blue">Masak Jadi Lebih</span>
+            <span class="title-pink">Ceria</span>
+            <span class="title-blue">&</span>
+            <span class="title-badge">Mudah</span>
+        </h1>
         <p>
             Dapur Resep membantu kamu menemukan inspirasi dessert rumahan
             yang sederhana, manis, dan cocok untuk dibuat kapan saja.
