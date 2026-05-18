@@ -2,20 +2,25 @@
 
 @section('content')
     <section class="hero">
-        <div class="hero-content">
-            <h1>Kumpulan Resep Masakan Rumahan</h1>
-            <p>Temukan inspirasi masakan sederhana untuk menu sehari-hari.</p>
-        </div>
+        <h1>Masak Jadi Lebih <span class="highlight">Ceria & Mudah</span></h1>
+        <p>
+            Dapur Resep membantu kamu menemukan inspirasi dessert rumahan
+            yang sederhana, manis, dan cocok untuk dibuat kapan saja.
+        </p>
     </section>
 
     <main class="container">
-        <h2 class="section-title">Resep Pilihan</h2>
+        <div class="section-kicker">Resep Pilihan</div>
+        <h2 class="section-title">
+            Pilihan dessert sederhana<br>
+            untuk dicoba di rumah.
+        </h2>
 
         <div class="recipe-grid">
-            @foreach ($recipes as $recipe)
+            @foreach ($recipes as $slug => $recipe)
                 <article class="card">
                     <img
-                        src="{{ asset('images/' . $recipe['image']) }}"
+                        src="{{ $recipe['image_url'] }}"
                         alt="{{ $recipe['title'] }}"
                         width="400"
                         height="250"
@@ -25,7 +30,7 @@
                         <h3>{{ $recipe['title'] }}</h3>
                         <p>{{ $recipe['description'] }}</p>
 
-                        <a href="{{ route('recipes.detail', $recipe['id']) }}" class="button">
+                        <a href="{{ route('recipes.detail', $slug) }}" class="button">
                             Lihat Resep
                         </a>
                     </div>

@@ -5,74 +5,86 @@ namespace App\Http\Controllers;
 class RecipeController extends Controller
 {
     private array $recipes = [
-        'nasigoreng' => [
-            'id' => 'nasigoreng',
-            'title' => 'Nasi Goreng Spesial',
-            'image' => 'nasi-goreng.jpg',
-            'source' => 'https://www.magnific.com/free-photo/basil-minced-pork-with-rice-fried-egg_10726305.htm#fromView=search&page=1&position=3&uuid=2d54afb8-72bb-4cd3-b676-c86503400e73&query=nasi+goreng',
-            'description' => 'Nasi goreng sederhana dengan bumbu bawang, kecap, dan telur.',
+        'cheesecake' => [
+            'id' => 'cheesecake',
+            'title' => 'Cheesecake',
+            'image_url' => 'https://img.magnific.com/free-photo/side-view-cheesecake-with-cherry-jelly-top-white-plate_141793-2955.jpg?t=st=1779114456~exp=1779118056~hmac=f7bb0f60ffd18e61de90170a3103da28c33f07fd749161abd64ecea6848962dc&w=1480',
+            'source' => 'https://www.magnific.com/',
+            'description' => 'Cheesecake sederhana dengan tekstur lembut, creamy, dan rasa manis yang pas.',
             'ingredients' => [
-                '1 piring nasi putih',
-                '1 butir telur',
-                '2 siung bawang putih',
-                '3 siung bawang merah',
-                '2 sdm kecap manis',
-                'Garam dan merica secukupnya',
+                '200 gram biskuit marie atau digestive biscuit',
+                '80 gram mentega cair',
+                '400 gram cream cheese',
+                '120 gram gula pasir',
+                '2 butir telur',
+                '150 ml whipping cream',
+                '1 sdm air lemon',
+                '1 sdt vanilla extract',
+                '1 sdm tepung maizena',
             ],
             'steps' => [
-                'Haluskan bawang merah dan bawang putih.',
-                'Tumis bumbu hingga harum.',
-                'Masukkan telur, lalu orak-arik.',
-                'Masukkan nasi dan aduk rata.',
-                'Tambahkan kecap, garam, dan merica.',
-                'Masak hingga matang dan sajikan.',
+                'Hancurkan biskuit hingga halus, lalu campurkan dengan mentega cair.',
+                'Tekan campuran biskuit ke dasar loyang sampai padat.',
+                'Kocok cream cheese dan gula sampai lembut.',
+                'Masukkan telur satu per satu sambil diaduk perlahan.',
+                'Tambahkan whipping cream, air lemon, vanilla extract, dan tepung maizena.',
+                'Tuang adonan ke atas base biskuit.',
+                'Panggang pada suhu 160°C selama 45 sampai 55 menit.',
+                'Dinginkan pada suhu ruang, lalu simpan di kulkas minimal 4 jam sebelum disajikan.',
             ],
         ],
-        'sotoayam' => [
-            'id' => 'sotoayam',
-            'title' => 'Soto Ayam Kuah Kuning',
-            'image' => 'soto-ayam.jpg',
-            'source' => 'https://www.magnific.com/free-photo/close-up-high-protein-soup-meal_18407373.htm#fromView=search&page=1&position=0&uuid=8d47b5f8-d7d9-4b61-a450-7f81a79aab55&query=soto',
-            'description' => 'Soto ayam hangat dengan kuah kuning dan pelengkap sederhana.',
+
+        'cupcake' => [
+            'id' => 'cupcake',
+            'title' => 'Cupcake',
+            'image_url' => 'https://img.magnific.com/free-photo/chocolate-cupcake-with-white-cream-white-background_1268-31446.jpg?t=st=1779114616~exp=1779118216~hmac=f9ccd9e9709df1090d169db205fae2fd0d71c7147a4c4320474c624ed95c21cf&w=1480',
+            'source' => 'https://www.magnific.com/',
+            'description' => 'Cupcake lembut dengan rasa manis ringan, cocok untuk camilan atau hidangan penutup.',
             'ingredients' => [
-                '250 gram ayam',
-                '1 liter air',
-                '2 siung bawang putih',
-                '3 siung bawang merah',
-                '1 ruas kunyit',
-                'Daun bawang secukupnya',
-                'Garam secukupnya',
+                '150 gram tepung terigu',
+                '100 gram gula pasir',
+                '100 gram mentega',
+                '2 butir telur',
+                '100 ml susu cair',
+                '1 sdt baking powder',
+                '1 sdt vanilla extract',
+                'Buttercream secukupnya untuk topping',
             ],
             'steps' => [
-                'Rebus ayam hingga matang.',
-                'Haluskan bawang dan kunyit.',
-                'Tumis bumbu hingga harum.',
-                'Masukkan bumbu ke dalam air rebusan ayam.',
-                'Tambahkan garam dan daun bawang.',
-                'Sajikan dengan nasi atau lontong.',
+                'Kocok mentega dan gula sampai lembut.',
+                'Masukkan telur satu per satu sambil terus dikocok.',
+                'Tambahkan vanilla extract.',
+                'Masukkan tepung terigu dan baking powder secara bertahap.',
+                'Tuang susu cair, lalu aduk sampai adonan rata.',
+                'Tuang adonan ke dalam cup kertas hingga tiga perempat penuh.',
+                'Panggang pada suhu 170°C selama 18 sampai 22 menit.',
+                'Dinginkan cupcake, lalu tambahkan buttercream di atasnya.',
             ],
         ],
-        'miegoreng' => [
-            'id' => 'miegoreng',
-            'title' => 'Mie Goreng Rumahan',
-            'image' => 'mie-goreng.jpg',
-            'source' => 'https://www.magnific.com/free-photo/flat-lay-tasty-composition-noodles-table_11741216.htm#fromView=search&page=1&position=4&uuid=94550625-29a6-4a32-8081-36d7416848b2&query=mie+goreng',
-            'description' => 'Mie goreng praktis dengan sayur, telur, dan bumbu sederhana.',
+
+        'mochi' => [
+            'id' => 'mochi',
+            'title' => 'Mochi',
+            'image_url' => 'https://img.magnific.com/premium-photo/delicious-mochi-balls-served-bowl-with-chopsticks-textured-surface-perfect-dessert-lovers_732812-10859.jpg?w=1480',
+            'source' => 'https://www.magnific.com/',
+            'description' => 'Mochi kenyal dengan isian manis yang lembut, cocok untuk camilan keluarga.',
             'ingredients' => [
-                '1 bungkus mie telur',
-                '1 butir telur',
-                'Sayur kol secukupnya',
-                '2 siung bawang putih',
-                '2 sdm kecap manis',
-                'Garam secukupnya',
+                '200 gram tepung ketan',
+                '50 gram gula pasir',
+                '200 ml air',
+                '1 sdm minyak sayur',
+                'Tepung maizena sangrai secukupnya',
+                'Pasta kacang merah, cokelat, atau es krim untuk isian',
             ],
             'steps' => [
-                'Rebus mie hingga matang, lalu tiriskan.',
-                'Tumis bawang putih hingga harum.',
-                'Masukkan telur dan sayur.',
-                'Tambahkan mie dan kecap.',
-                'Aduk rata hingga matang.',
-                'Sajikan selagi hangat.',
+                'Campurkan tepung ketan, gula, air, dan minyak sayur.',
+                'Aduk sampai adonan halus dan tidak bergerindil.',
+                'Kukus adonan selama 20 sampai 25 menit hingga matang.',
+                'Angkat adonan, lalu uleni sebentar saat masih hangat.',
+                'Taburi permukaan dengan tepung maizena sangrai agar tidak lengket.',
+                'Bagi adonan menjadi beberapa bagian kecil.',
+                'Isi dengan pasta kacang merah, cokelat, atau es krim.',
+                'Bentuk bulat, lalu sajikan.',
             ],
         ],
     ];
@@ -84,14 +96,14 @@ class RecipeController extends Controller
         ]);
     }
 
-    public function detail(string $id)
+    public function detail(string $slug)
     {
-        if (!isset($this->recipes[$id])) {
+        if (!isset($this->recipes[$slug])) {
             abort(404);
         }
 
         return view('recipes.detail', [
-            'recipe' => $this->recipes[$id],
+            'recipe' => $this->recipes[$slug],
         ]);
     }
 }

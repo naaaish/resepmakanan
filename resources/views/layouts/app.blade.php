@@ -5,12 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title ?? 'Dapur Resep' }}</title>
 
-    <!-- Font biasa -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- Pixel buat judul, sans buat isi -->
-    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -18,330 +15,452 @@
         }
 
         :root {
-            --bg: #fffaf5;
-            --surface: #fff4ea;
-            --surface-2: #ffffff;
-            --primary: #e58e52;
-            --primary-dark: #cc7340;
-            --primary-soft: #f7d7bd;
+            --bg: #fffaf3;
+            --cream: #fff4e7;
+            --cream-2: #fff8f0;
+            --orange: #f2a86b;
+            --orange-dark: #d98245;
+            --orange-soft: #ffd9bd;
+            --pink-soft: #ffe4df;
             --text: #4b3425;
-            --text-soft: #7a5a45;
-            --accent: #f2b880;
-            --shadow: rgba(183, 114, 62, 0.12);
-            --border: #f0d8c4;
+            --muted: #8a6b55;
+            --white: #ffffff;
+            --shadow: rgba(168, 96, 43, 0.15);
+            --border: #f3d8c2;
         }
 
         body {
             margin: 0;
-            font-family: 'Nunito', Arial, Helvetica, sans-serif;
+            font-family: 'Nunito', Arial, sans-serif;
             background: var(--bg);
             color: var(--text);
         }
 
+        .page-wrapper {
+            width: 100%;
+            min-height: 100vh;
+            background: #fffdf9;
+        }
+
         .navbar {
-            background: #fff3e8;
-            border-bottom: 2px solid var(--border);
-            padding: 18px 60px;
+            width: 100%;
+            height: 66px;
+            background: #f7b77f;
+            padding: 0 70px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 10;
+            justify-content: space-between;
+            color: white;
         }
 
         .navbar a {
-            color: var(--primary-dark);
+            color: white;
             text-decoration: none;
-            font-weight: 800;
-            font-size: 22px;
-            letter-spacing: 0.3px;
+            font-family: 'Pixelify Sans', cursive;
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: 1px;
         }
 
         .navbar span {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--text-soft);
-            background: #ffe6d0;
-            padding: 8px 14px;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 7px 14px;
+            color: #8a4c24;
+            background: #fff1df;
             border-radius: 999px;
         }
 
         .hero {
+            width: 100%;
+            text-align: center;
+            padding: 105px 24px 60px;
+            background: #fffaf3;
             position: relative;
             overflow: hidden;
-            background: linear-gradient(135deg, #f7c89f, #eaa56f);
-            color: white;
-            padding: 85px 60px;
-            text-align: center;
         }
 
         .hero::before {
-            content: "";
+            content: "+";
             position: absolute;
-            inset: 0;
-            opacity: 0.18;
-            background-image:
-                linear-gradient(90deg, rgba(255,255,255,0.7) 1px, transparent 1px),
-                linear-gradient(rgba(255,255,255,0.7) 1px, transparent 1px);
-            background-size: 22px 22px;
-            pointer-events: none;
+            top: 45px;
+            left: 95px;
+            color: #f2a86b;
+            font-size: 20px;
+            font-weight: 800;
         }
 
-        .hero-content {
-            position: relative;
-            z-index: 1;
+        .hero::after {
+            content: "+";
+            position: absolute;
+            bottom: 35px;
+            right: 115px;
+            color: #f2a86b;
+            font-size: 20px;
+            font-weight: 800;
         }
 
         .hero h1 {
-            margin: 0 0 16px;
+            margin: 0 0 18px;
             font-family: 'Pixelify Sans', cursive;
-            font-size: 64px;
-            line-height: 1.1;
-            color: #fffdfb;
-            text-shadow: 3px 3px 0 rgba(140, 76, 34, 0.22);
+            font-size: 42px;
+            line-height: 1.25;
+            color: #dc8a4f;
+            letter-spacing: 1.2px;
+        }
+
+        .hero h1 .highlight {
+            display: inline-block;
+            background: #ffd6c8;
+            color: #c86f3d;
+            padding: 4px 14px 8px;
+            border-radius: 12px;
         }
 
         .hero p {
-            margin: 0;
-            font-size: 22px;
-            font-weight: 700;
-            color: #fff8f2;
+            max-width: 560px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.7;
         }
 
         .container {
             max-width: 1120px;
             margin: 0 auto;
-            padding: 42px 24px;
+            padding: 42px 24px 86px;
+        }
+
+        .section-kicker {
+            text-align: center;
+            color: #c77b49;
+            font-size: 13px;
+            letter-spacing: 1.8px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 6px;
         }
 
         .section-title {
-            margin-bottom: 24px;
-            font-size: 36px;
-            font-family: 'Pixelify Sans', cursive;
-            color: var(--primary-dark);
-            letter-spacing: 0.5px;
+            text-align: center;
+            margin: 0 0 48px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.5;
+            font-weight: 700;
         }
 
         .recipe-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 26px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 42px;
         }
 
         .card {
-            background: var(--surface-2);
-            border: 2px solid var(--border);
-            border-radius: 22px;
+            background: var(--white);
+            border-radius: 18px;
             overflow: hidden;
-            box-shadow: 0 12px 28px var(--shadow);
+            box-shadow: 0 16px 30px var(--shadow);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 16px 34px rgba(183, 114, 62, 0.18);
+            transform: translateY(-5px);
+            box-shadow: 0 22px 36px rgba(168, 96, 43, 0.2);
         }
 
         .card img {
             width: 100%;
-            height: 210px;
+            height: 230px;
             object-fit: cover;
             display: block;
         }
 
         .card-body {
-            padding: 22px;
+            padding: 26px 28px 30px;
         }
 
         .card-body h3 {
-            margin: 0 0 10px;
-            font-size: 32px;
-            line-height: 1.15;
-            font-family: 'Pixelify Sans', cursive;
+            margin: 0 0 14px;
+            font-size: 18px;
+            font-weight: 900;
             color: var(--text);
         }
 
         .card-body p {
-            margin: 0 0 18px;
-            line-height: 1.7;
-            font-size: 18px;
-            color: var(--text-soft);
+            min-height: 72px;
+            margin: 0 0 26px;
+            color: var(--muted);
+            line-height: 1.65;
+            font-size: 15px;
         }
 
         .button {
             display: inline-block;
-            padding: 12px 18px;
-            background: var(--primary);
-            color: white;
+            padding: 11px 22px;
+            background: #ffc7b8;
+            color: #9b5a3a;
             text-decoration: none;
-            border-radius: 14px;
+            border-radius: 999px;
+            font-size: 14px;
             font-weight: 800;
             border: none;
-            box-shadow: 0 6px 14px rgba(229, 142, 82, 0.25);
             transition: 0.2s ease;
         }
 
         .button:hover {
-            background: var(--primary-dark);
+            background: var(--orange);
+            color: white;
             transform: translateY(-1px);
         }
 
-        .detail-card {
-            background: var(--surface-2);
-            border: 2px solid var(--border);
-            border-radius: 24px;
-            box-shadow: 0 12px 28px var(--shadow);
-            overflow: hidden;
+        .back-button {
+            margin-bottom: 30px;
+            background: #ffe2cf;
         }
 
-        .detail-card img {
+        .detail-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+            margin-bottom: 58px;
+        }
+
+        .detail-image-wrap {
+            position: relative;
+        }
+
+        .detail-image-wrap::before {
+            content: "+";
+            position: absolute;
+            top: -18px;
+            left: -24px;
+            color: #f2a86b;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .detail-image-wrap::after {
+            content: "+";
+            position: absolute;
+            right: -18px;
+            bottom: -20px;
+            color: #f2a86b;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .detail-image {
             width: 100%;
-            height: 420px;
+            height: 410px;
             object-fit: cover;
             display: block;
+            border-radius: 24px;
+            border: 6px solid white;
+            box-shadow: 0 18px 34px var(--shadow);
         }
 
-        .detail-content {
-            padding: 34px;
-        }
-
-        .detail-content h1 {
-            margin-top: 0;
-            margin-bottom: 14px;
-            font-size: 46px;
-            line-height: 1.15;
+        .detail-info h1 {
+            margin: 18px 0 18px;
             font-family: 'Pixelify Sans', cursive;
-            color: var(--primary-dark);
+            color: #dc8a4f;
+            font-size: 42px;
+            letter-spacing: 1px;
         }
 
-        .detail-content p {
+        .detail-info p {
+            color: var(--muted);
             line-height: 1.8;
-            font-size: 18px;
-            color: var(--text-soft);
+            font-size: 15px;
+            max-width: 460px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #ffe7dc;
+            color: #b66c3e;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .info-boxes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .mini-box {
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 12px 24px var(--shadow);
+            padding: 18px 12px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 800;
         }
 
         .content-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 28px;
-            margin-top: 28px;
+            grid-template-columns: 0.9fr 1.6fr;
+            gap: 48px;
+            align-items: start;
         }
 
         .content-box {
-            background: var(--surface);
-            border: 2px dashed #efc7a6;
-            border-radius: 18px;
-            padding: 24px;
+            border-radius: 28px;
+            padding: 34px;
+        }
+
+        .ingredients-box {
+            background: #ffe7d9;
+        }
+
+        .steps-box {
+            background: #ffd0c6;
         }
 
         .content-box h2 {
-            margin-top: 0;
-            margin-bottom: 16px;
-            font-size: 28px;
+            margin: 0 0 24px;
             font-family: 'Pixelify Sans', cursive;
-            color: var(--primary-dark);
+            font-size: 26px;
+            color: #b7673d;
+        }
+
+        .content-box ul,
+        .content-box ol {
+            margin: 0;
+            padding-left: 0;
+            list-style: none;
         }
 
         .content-box li {
-            margin-bottom: 10px;
-            line-height: 1.6;
-            color: var(--text);
-            font-size: 17px;
+            position: relative;
+            padding-left: 34px;
+            margin-bottom: 18px;
+            color: #6f4b37;
+            font-size: 15px;
+            line-height: 1.55;
+        }
+
+        .content-box li::before {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: white;
+            color: #d98245;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .ingredients-box li::before {
+            content: "•";
+        }
+
+        .steps-box {
+            counter-reset: step;
+        }
+
+        .steps-box li {
+            counter-increment: step;
+        }
+
+        .steps-box li::before {
+            content: counter(step);
         }
 
         .source-link {
-            margin-top: 22px;
-            font-size: 14px;
-            color: var(--text-soft);
+            margin-top: 28px;
+            color: var(--muted);
+            font-size: 13px;
         }
 
         .source-link a {
-            color: var(--primary-dark);
-            text-decoration: none;
+            color: #c86f3d;
             font-weight: 800;
+            text-decoration: none;
         }
 
         .footer {
+            width: 100%;
+            background: #f7b77f;
+            color: white;
             text-align: center;
-            padding: 30px 20px;
-            color: var(--text-soft);
-            font-size: 14px;
-            background: #fff3e8;
-            border-top: 2px solid var(--border);
-            margin-top: 30px;
+            padding: 34px 20px;
+            font-size: 13px;
+        }
+
+        .footer p {
+            margin: 5px 0;
         }
 
         .footer a {
-            color: var(--primary-dark);
+            color: white;
             font-weight: 800;
-            text-decoration: none;
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
             .navbar {
-                padding: 16px 20px;
+                padding: 0 28px;
             }
 
-            .navbar a {
-                font-size: 20px;
-            }
-
-            .navbar span {
-                font-size: 13px;
-                padding: 6px 12px;
-            }
-
-            .hero {
-                padding: 60px 24px;
-            }
-
-            .hero h1 {
-                font-size: 42px;
-            }
-
-            .hero p {
-                font-size: 18px;
-            }
-
-            .section-title {
-                font-size: 30px;
-            }
-
-            .card-body h3 {
-                font-size: 28px;
-            }
-
-            .detail-content h1 {
-                font-size: 34px;
-            }
-
+            .recipe-grid,
+            .detail-hero,
             .content-grid {
                 grid-template-columns: 1fr;
             }
 
-            .detail-card img {
-                height: 260px;
+            .hero {
+                padding: 75px 24px 50px;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .detail-info h1 {
+                font-size: 34px;
+            }
+
+            .detail-image {
+                height: 320px;
             }
         }
     </style>
 </head>
 <body>
-    <nav class="navbar">
-        <a href="{{ route('recipes.home') }}">Dapur Resep</a>
-        <span>Laravel SSR</span>
-    </nav>
+    <div class="page-wrapper">
+        <nav class="navbar">
+            <a href="{{ route('recipes.home') }}">Dapur Resep</a>
+            <span>Laravel SSR</span>
+        </nav>
 
-    @yield('content')
+        @yield('content')
 
-    <footer class="footer">
-        <p>Website resep masakan untuk pengujian performa SSR menggunakan Laravel.</p>
-        <p>
-            Images by
-            <a href="https://www.magnific.com/" target="_blank" rel="noopener">
-                Magnific / Freepik Company
-            </a>.
-        </p>
-    </footer>
+        <footer class="footer">
+            <p>© 2026 Dapur Resep</p>
+            <p>
+                Images by
+                <a href="https://www.magnific.com/" target="_blank" rel="noopener">
+                    Magnific / Freepik Company
+                </a>
+            </p>
+        </footer>
+    </div>
 </body>
 </html>
