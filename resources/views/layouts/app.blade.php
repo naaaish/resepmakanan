@@ -101,6 +101,10 @@
             font-weight: 700;
         }
 
+        .pixel-title span {
+            margin-right: 5px;
+        }
+
         .title-blue {
             color: #85a9dc;
         }
@@ -155,7 +159,7 @@
 
         .recipe-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 42px;
         }
 
@@ -420,17 +424,44 @@
                 padding: 0 28px;
             }
 
-            .recipe-grid,
             .detail-hero,
             .content-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .recipe-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 22px;
+            }
+
+            .card img {
+                height: 170px;
+            }
+
+            .card-body {
+                padding: 20px;
+            }
+
+            .card-body h3 {
+                font-size: 14px;
+            }
+
+            .card-body p {
+                font-size: 12px;
+                min-height: 70px;
+                margin-bottom: 22px;
+            }
+
+            .button {
+                font-size: 12px;
+                padding: 9px 16px;
             }
 
             .hero {
                 padding: 75px 24px 50px;
             }
 
-            .hero h1 {
+            .pixel-title {
                 font-size: 32px;
             }
 
@@ -440,6 +471,28 @@
 
             .detail-image {
                 height: 320px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .recipe-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card img {
+                height: 220px;
+            }
+
+            .card-body {
+                padding: 28px 30px 34px;
+            }
+
+            .card-body h3 {
+                font-size: 16px;
+            }
+
+            .card-body p {
+                font-size: 14px;
             }
         }
     </style>
